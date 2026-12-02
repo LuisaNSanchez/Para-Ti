@@ -1,0 +1,1043 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+
+<title>Para ti</title>
+
+<style>
+
+:root {
+    --bg: #121019;
+    --panel: #1a1722;
+    --line: #383242;
+    --ink: #f5f0f8;
+    --muted: #aaa2b4;
+    --accent: #c8a8ed;
+    --green: #a8d9b1;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.55 system-ui, sans-serif;
+}
+
+main {
+    width: min(100%, 480px);
+}
+
+header, footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--muted);
+    font: 11px monospace;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+header {
+    padding-bottom: 15px;
+}
+
+footer {
+    padding-top: 15px;
+}
+
+.panel {
+    border: 1px solid var(--line);
+    background: var(--panel);
+    border-radius: 12px;
+    padding: 30px;
+    min-height: 390px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+}
+
+.panel.enter {
+    animation: enter 0.4s ease-out;
+}
+
+@keyframes enter {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1, h2, p {
+    margin: 0;
+}
+
+h1 {
+    font-size: 46px;
+    line-height: 1.1;
+}
+
+h2 {
+    font-size: 28px;
+    line-height: 1.2;
+}
+
+.small {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font: 12px monospace;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.btn {
+    display: block;
+    width: 100%;
+    border: 1px solid var(--accent);
+    border-radius: 7px;
+    background: var(--accent);
+    color: #21172c;
+    font-size: 15px;
+    font-weight: bold;
+    padding: 14px;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.btn:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+}
+
+.secondary {
+    background: transparent;
+    color: var(--accent);
+}
+
+.answer {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: #121019;
+    color: var(--ink);
+    font: inherit;
+    padding: 14px;
+    outline: none;
+}
+
+.answer:focus {
+    border-color: var(--accent);
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.feedback {
+    min-height: 25px;
+    margin: 10px 0;
+    font-size: 14px;
+    color: #f1b3b8;
+}
+
+.progress {
+    display: flex;
+    gap: 6px;
+}
+
+.progress span {
+    height: 4px;
+    flex: 1;
+    background: var(--line);
+    border-radius: 3px;
+}
+
+.progress .done {
+    background: var(--accent);
+}
+
+.paper {
+    background: #f2e8d9;
+    color: #382d32;
+    border-radius: 3px;
+    padding: 24px;
+    box-shadow: 2px 5px 0 #a99788;
+    font-family: Georgia, serif;
+    line-height: 1.7;
+}
+
+.paper-heading {
+    font-size: 25px;
+    font-style: italic;
+    margin-bottom: 20px;
+}
+
+.paper p {
+    margin-bottom: 16px;
+    font-size: 16px;
+}
+
+.signature {
+    font-style: italic;
+    color: #684b73;
+    text-align: right;
+    margin-top: 20px;
+}
+
+.stamp {
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    color: var(--accent);
+    font-size: 32px;
+}
+
+.success {
+    color: var(--green);
+}
+
+.cover {
+    width: 100%;
+    max-height: 350px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.code {
+    display: block;
+    text-align: center;
+    font: bold 16px monospace;
+    overflow-wrap: anywhere;
+    border: 1px dashed var(--accent);
+    padding: 18px 10px;
+    border-radius: 7px;
+    color: var(--accent);
+    margin: 10px 0;
+    user-select: all;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 16px;
+    }
+
+    .panel {
+        padding: 23px;
+    }
+
+    h1 {
+        font-size: 38px;
+    }
+
+    h2 {
+        font-size: 25px;
+    }
+
+    .paper {
+        padding: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<main>
+
+<header>
+    <span>● Solo para ti</span>
+    <span id="counter">00 / 05</span>
+</header>
+
+<section class="panel" id="screen" aria-live="polite"></section>
+
+<footer>
+    <span>Archivo personal</span>
+    <span id="state">Bloqueado</span>
+</footer>
+
+</main>
+
+<script>
+
+// =====================================
+// PERSONALIZAR EL REGALO
+// =====================================
+
+// Cambia aquí el nombre del juego
+
+const nombreJuego = "💜REGALO💜";
+
+// Sube la imagen a GitHub como portada.jpg
+
+const imagenJuego = "portada.jpg";
+
+// Mensaje que aparece al final
+
+const mensajeFinal = "Espero que lo disfrutes muchísimo, feliz cumpleaños adelantado, mi amor. Te amo ♡";
+
+// No escribas el código real de Xbox aquí.
+// Utiliza el modo ?preparar=1 de esta página.
+// El enlace generado contiene el código codificado,
+// pero no cifrado. Compártelo únicamente con él.
+
+
+// =====================================
+// CARTA PERSONALIZABLE
+// =====================================
+
+const carta = [
+
+    "Amor, se suponía que tenía que esperar hasta tu cumpleaños para darte esto, pero ya me conoces y no fui capaz de aguantarme las ganas.",
+
+    "No sabes la emoción que tenía desde que empezamos a preparar este regalito, tenía muchas ganas de sorprenderte con algo que sé que querías y de ver tu reacción.",
+
+    "Tu amigo y yo nos pusimos de acuerdo para darte esta sorpresa, espero que te guste muchísimo, porque de verdad nos hacía mucha ilusión dártela.",
+
+    "Pero tampoco te la voy a dejar tan fácil jajaja, antes de saber qué es, tienes que responder cinco pregunticas sobre nosotros.",
+
+    "Te amo mucho, mi amor, suerte ♡"
+
+];
+
+
+// =====================================
+// PREGUNTAS Y RESPUESTAS
+// =====================================
+
+const preguntas = [
+
+    {
+        texto: "¿Cómo te estás sintiendo al ver esto?",
+        respuestas: null
+    },
+
+    {
+        texto: "¿Cuántos dibujos te he dado?",
+        respuestas: ["2", "dos"]
+    },
+
+    {
+        texto: "¿Qué película vimos la vez que fuimos al cine juntos?",
+        respuestas: ["Toy Story 5", "Toy Story cinco"]
+    },
+
+    {
+        texto: "¿Qué apodo me pusiste y que siempre he llevado?",
+        respuestas: ["Suiza"]
+    },
+
+    {
+        texto: "¿Cuándo fue creada la playlist que tenemos?",
+        respuestas: [
+            "11/11/24",
+            "11/11/2024",
+            "11 de noviembre de 2024",
+            "11 de noviembre del 2024",
+            "2024-11-11"
+        ]
+    }
+
+];
+
+
+// =====================================
+// FUNCIONAMIENTO DE LA PÁGINA
+// =====================================
+
+const screen = document.getElementById("screen");
+const counter = document.getElementById("counter");
+const state = document.getElementById("state");
+
+let paso = 0;
+let errores = 0;
+
+function normalizar(texto) {
+
+    return texto
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]/g, "");
+
+}
+
+function mostrar(html) {
+
+    screen.innerHTML = html;
+
+    screen.classList.remove("enter");
+
+    void screen.offsetWidth;
+
+    screen.classList.add("enter");
+
+    window.scrollTo(0, 0);
+
+}
+
+
+// =====================================
+// PANTALLA PRINCIPAL
+// =====================================
+
+function inicio() {
+
+    counter.textContent = "00 / 05";
+    state.textContent = "Bloqueado";
+
+    mostrar(`
+
+        <div class="stamp">✉</div>
+
+        <div class="eyebrow">
+            Una pequeña misión
+        </div>
+
+        <h1>Ábreme.</h1>
+
+        <p>
+            Tengo algo para ti, pero primero quiero
+            que leas esto.
+        </p>
+
+        <p class="small">
+            Una cartita, solo para ti.
+        </p>
+
+        <button class="btn" onclick="mostrarCarta()">
+            Abrir carta →
+        </button>
+
+    `);
+
+}
+
+
+// =====================================
+// MOSTRAR LA CARTA
+// =====================================
+
+function mostrarCarta() {
+
+    counter.textContent = "CARTA";
+
+    mostrar(`
+
+        <div class="eyebrow">
+            Antes de empezar...
+        </div>
+
+        <div class="paper">
+
+            <div class="paper-heading">
+                Para mi amor,
+            </div>
+
+            <div id="letterText"></div>
+
+            <div class="signature">
+                Con amor, tu Suiza ♡
+            </div>
+
+        </div>
+
+        <button class="btn" onclick="empezar()">
+            Aceptar el reto →
+        </button>
+
+        <button class="btn secondary" onclick="inicio()">
+            Volver al sobre
+        </button>
+
+    `);
+
+    const letter = document.getElementById("letterText");
+
+    carta.forEach(texto => {
+
+        const parrafo = document.createElement("p");
+
+        parrafo.textContent = texto;
+
+        letter.appendChild(parrafo);
+
+    });
+
+}
+
+
+// =====================================
+// INICIAR EL JUEGO
+// =====================================
+
+function empezar() {
+
+    paso = 0;
+    errores = 0;
+
+    pregunta();
+
+}
+
+
+// =====================================
+// MOSTRAR CADA PREGUNTA
+// =====================================
+
+function pregunta() {
+
+    const actual = preguntas[paso];
+
+    counter.textContent =
+        String(paso + 1).padStart(2, "0") + " / 05";
+
+    state.textContent = "En curso";
+
+    const barras = preguntas.map((p, i) =>
+
+        `<span class="${i <= paso ? "done" : ""}"></span>`
+
+    ).join("");
+
+    const campo = actual.respuestas === null
+
+        ? `<textarea
+            class="answer"
+            id="answer"
+            placeholder="Escríbeme lo que sientes..."
+            required
+          ></textarea>`
+
+        : `<input
+            class="answer"
+            id="answer"
+            type="text"
+            placeholder="Tu respuesta..."
+            autocomplete="off"
+            required
+          >`;
+
+    mostrar(`
+
+        <div class="progress">
+            ${barras}
+        </div>
+
+        <div class="eyebrow">
+            Nivel ${paso + 1} de 5
+        </div>
+
+        <h2>${actual.texto}</h2>
+
+        <form id="form">
+
+            ${campo}
+
+            <p class="feedback" id="feedback"></p>
+
+            <button class="btn" type="submit">
+
+                ${actual.respuestas === null
+                    ? "Continuar"
+                    : "Confirmar respuesta"} →
+
+            </button>
+
+        </form>
+
+    `);
+
+    document.getElementById("form")
+        .addEventListener("submit", verificar);
+
+}
+
+
+// =====================================
+// VERIFICAR RESPUESTAS
+// =====================================
+
+function verificar(evento) {
+
+    evento.preventDefault();
+
+    const input = document.getElementById("answer");
+
+    const respuesta = input.value.trim();
+
+    const feedback = document.getElementById("feedback");
+
+    const actual = preguntas[paso];
+
+    if (!respuesta) {
+
+        feedback.textContent = "Escribe algo primero.";
+
+        return;
+
+    }
+
+    // La primera pregunta acepta cualquier respuesta.
+    // Su respuesta no se almacena ni se envía.
+
+    if (actual.respuestas === null) {
+
+        avanzar();
+
+        return;
+
+    }
+
+    const correcta = actual.respuestas.some(
+        r => normalizar(r) === normalizar(respuesta)
+    );
+
+    if (correcta) {
+
+        avanzar();
+
+    } else {
+
+        const mensajes = [
+
+            "Mmm, esa no era jajaja, inténtalo otra vez.",
+
+            "Piénsalo bien, amor.",
+
+            "Vas a tener que hacer memoria.",
+
+            "JAJAJAJA, tú puedes."
+
+        ];
+
+        feedback.textContent =
+            mensajes[errores % mensajes.length];
+
+        errores++;
+
+        input.focus();
+
+        input.select();
+
+    }
+
+}
+
+
+// =====================================
+// AVANZAR AL SIGUIENTE NIVEL
+// =====================================
+
+function avanzar() {
+
+    paso++;
+
+    errores = 0;
+
+    if (paso < preguntas.length) {
+
+        pregunta();
+
+    } else {
+
+        desbloquear();
+
+    }
+
+}
+
+
+// =====================================
+// MISIÓN COMPLETADA
+// =====================================
+
+function desbloquear() {
+
+    counter.textContent = "05 / 05";
+
+    state.textContent = "Desbloqueado";
+
+    mostrar(`
+
+        <div class="stamp success">✓</div>
+
+        <div class="eyebrow success">
+            Misión completada
+        </div>
+
+        <h1>Lo lograste.</h1>
+
+        <p>
+            Bueno, sí hiciste memoria jajaja.
+        </p>
+
+        <p>
+            Ya no te hago esperar más,
+            ahora sí, es todo tuyo.
+        </p>
+
+        <button class="btn" onclick="regalo()">
+            Abrir mi regalo →
+        </button>
+
+    `);
+
+}
+
+
+// =====================================
+// LEER EL CÓDIGO DEL ENLACE
+// =====================================
+
+function leerCodigo() {
+
+    try {
+
+        const token = new URLSearchParams(
+            location.hash.slice(1)
+        ).get("regalo");
+
+        const codigo = token ? atob(token) : "";
+
+        const formato =
+            /^[A-Z0-9]{5}(?:-[A-Z0-9]{5}){4}$/;
+
+        return formato.test(codigo) ? codigo : "";
+
+    } catch {
+
+        return "";
+
+    }
+
+}
+
+
+// =====================================
+// REVELACIÓN DEL REGALO
+// =====================================
+
+function regalo() {
+
+    const codigo = leerCodigo();
+
+    mostrar(`
+
+        <div class="eyebrow success">
+            Recompensa desbloqueada
+        </div>
+
+        <img
+            class="cover"
+            id="cover"
+            alt="Portada del videojuego"
+            hidden
+        >
+
+        <div>
+
+            <h2 id="game"></h2>
+
+            <p class="small">
+                Ultimate Edition · Xbox
+            </p>
+
+        </div>
+
+        <p id="message"></p>
+
+        <div id="codeArea" ${codigo ? "" : "hidden"}>
+
+            <p class="small">
+                Tu código de regalo
+            </p>
+
+            <code class="code" id="giftCode"></code>
+
+            <button
+                class="btn secondary"
+                id="copyButton"
+                onclick="copiarCodigo()"
+            >
+                Copiar código
+            </button>
+
+        </div>
+
+        <p class="small" ${codigo ? "hidden" : ""}>
+            Tu código te lo envío por privado,
+            revisa tu correo o WhatsApp.
+        </p>
+
+        <a
+            class="btn"
+            href="https://redeem.microsoft.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            Canjear en Xbox ↗
+        </a>
+
+        <p class="small" style="text-align:center">
+            Feliz cumpleaños adelantado ♡
+        </p>
+
+    `);
+
+    document.getElementById("game").textContent =
+        nombreJuego;
+
+    document.getElementById("message").textContent =
+        mensajeFinal;
+
+    const imagen = document.getElementById("cover");
+
+    imagen.onload = () => imagen.hidden = false;
+
+    imagen.onerror = () => imagen.hidden = true;
+
+    imagen.src = imagenJuego;
+
+    document.getElementById("giftCode").textContent =
+        codigo;
+
+}
+
+
+// =====================================
+// COPIAR EL CÓDIGO
+// =====================================
+
+async function copiarCodigo() {
+
+    const codigo = leerCodigo();
+
+    const boton = document.getElementById("copyButton");
+
+    try {
+
+        await navigator.clipboard.writeText(codigo);
+
+        boton.textContent = "¡Código copiado!";
+
+    } catch {
+
+        boton.textContent = "Selecciona y copia el código";
+
+    }
+
+}
+
+
+// =====================================
+// PREPARAR EL ENLACE DEL REGALO
+// =====================================
+
+// Entra a tu página agregando ?preparar=1
+// al final de la dirección.
+//
+// Escribe el código de Xbox.
+// Genera el enlace y envíaselo únicamente a él.
+//
+// Las preguntas no protegen el código realmente.
+// No compartas públicamente el enlace generado.
+
+function preparar() {
+
+    counter.textContent = "EDITOR";
+
+    state.textContent = "Preparación";
+
+    mostrar(`
+
+        <div class="eyebrow">
+            Solo para quien regala
+        </div>
+
+        <h2>Preparar el regalo</h2>
+
+        <p class="small">
+            Introduce el código de Xbox.
+            No se guardará en el repositorio.
+        </p>
+
+        <form id="setup">
+
+            <input
+                class="answer"
+                id="secret"
+                placeholder="XXXXX-XXXXX-XXXXX-XXXXX-XXXXX"
+                autocomplete="off"
+                spellcheck="false"
+                required
+            >
+
+            <p class="feedback" id="setupFeedback"></p>
+
+            <button class="btn" type="submit">
+                Generar enlace
+            </button>
+
+        </form>
+
+        <div id="result" hidden>
+
+            <textarea
+                class="answer"
+                id="link"
+                readonly
+            ></textarea>
+
+            <button
+                class="btn secondary"
+                onclick="copiarEnlace()"
+                id="copyLink"
+            >
+                Copiar enlace
+            </button>
+
+        </div>
+
+    `);
+
+    document.getElementById("setup")
+        .addEventListener("submit", generarEnlace);
+
+}
+
+
+// =====================================
+// GENERAR EL ENLACE
+// =====================================
+
+function generarEnlace(evento) {
+
+    evento.preventDefault();
+
+    const valor = document
+        .getElementById("secret")
+        .value
+        .toUpperCase()
+        .replace(/[\s-]/g, "");
+
+    if (!/^[A-Z0-9]{25}$/.test(valor)) {
+
+        document.getElementById("setupFeedback")
+            .textContent =
+            "El código debe tener 25 letras o números.";
+
+        return;
+
+    }
+
+    const codigo = valor.match(/.{5}/g).join("-");
+
+    const url = new URL(location.href);
+
+    url.search = "";
+
+    url.hash =
+        "regalo=" + encodeURIComponent(btoa(codigo));
+
+    document.getElementById("link").value =
+        url.href;
+
+    document.getElementById("result").hidden =
+        false;
+
+    document.getElementById("secret").value = "";
+
+    document.getElementById("setupFeedback")
+        .textContent = "";
+
+}
+
+
+// =====================================
+// COPIAR EL ENLACE
+// =====================================
+
+async function copiarEnlace() {
+
+    const campo = document.getElementById("link");
+
+    campo.select();
+
+    try {
+
+        await navigator.clipboard.writeText(campo.value);
+
+        document.getElementById("copyLink")
+            .textContent = "¡Enlace copiado!";
+
+    } catch {
+
+        document.getElementById("copyLink")
+            .textContent = "Copia el enlace seleccionado";
+
+    }
+
+}
+
+
+// =====================================
+// INICIAR LA PÁGINA
+// =====================================
+
+if (
+    new URLSearchParams(location.search)
+        .get("preparar") === "1"
+) {
+
+    preparar();
+
+} else {
+
+    inicio();
+
+}
+
+</script>
+
+</body>
+</html>
