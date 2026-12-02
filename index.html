@@ -644,13 +644,13 @@ function verificar(evento) {
 
         const mensajes = [
 
-            "Mmm, esa no era jajaja, inténtalo otra vez.",
+            "Mmm esa no era JAKAJAJAJA, inténtalo otra vez.",
 
-            "Piénsalo bien, amor.",
+            "Piénsalo bien amor.",
 
             "Vas a tener que hacer memoria.",
 
-            "JAJAJAJA, tú puedes."
+            "JAKJAIKJAA, tú puedes."
 
         ];
 
@@ -810,20 +810,11 @@ function regalo() {
 
         <p class="small" ${codigo ? "hidden" : ""}>
             Tu código te lo envío por privado,
-            revisa tu correo o WhatsApp.
+            revisa WhatsApp.
         </p>
 
-        <a
-            class="btn"
-            href="https://redeem.microsoft.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-        >
-            Canjear en Xbox ↗
-        </a>
-
         <p class="small" style="text-align:center">
-            Feliz cumpleaños adelantado ♡
+            Feliz cumpleaños adelantado mi amor 💜
         </p>
 
     `);
@@ -872,174 +863,11 @@ async function copiarCodigo() {
 
 }
 
-
-// =====================================
-// PREPARAR EL ENLACE DEL REGALO
-// =====================================
-
-// Entra a tu página agregando ?preparar=1
-// al final de la dirección.
-//
-// Escribe el código de Xbox.
-// Genera el enlace y envíaselo únicamente a él.
-//
-// Las preguntas no protegen el código realmente.
-// No compartas públicamente el enlace generado.
-
-function preparar() {
-
-    counter.textContent = "EDITOR";
-
-    state.textContent = "Preparación";
-
-    mostrar(`
-
-        <div class="eyebrow">
-            Solo para quien regala
-        </div>
-
-        <h2>Preparar el regalo</h2>
-
-        <p class="small">
-            Introduce el código de Xbox.
-            No se guardará en el repositorio.
-        </p>
-
-        <form id="setup">
-
-            <input
-                class="answer"
-                id="secret"
-                placeholder="XXXXX-XXXXX-XXXXX-XXXXX-XXXXX"
-                autocomplete="off"
-                spellcheck="false"
-                required
-            >
-
-            <p class="feedback" id="setupFeedback"></p>
-
-            <button class="btn" type="submit">
-                Generar enlace
-            </button>
-
-        </form>
-
-        <div id="result" hidden>
-
-            <textarea
-                class="answer"
-                id="link"
-                readonly
-            ></textarea>
-
-            <button
-                class="btn secondary"
-                onclick="copiarEnlace()"
-                id="copyLink"
-            >
-                Copiar enlace
-            </button>
-
-        </div>
-
-    `);
-
-    document.getElementById("setup")
-        .addEventListener("submit", generarEnlace);
-
-}
-
-
-// =====================================
-// GENERAR EL ENLACE
-// =====================================
-
-function generarEnlace(evento) {
-
-    evento.preventDefault();
-
-    const valor = document
-        .getElementById("secret")
-        .value
-        .toUpperCase()
-        .replace(/[\s-]/g, "");
-
-    if (!/^[A-Z0-9]{25}$/.test(valor)) {
-
-        document.getElementById("setupFeedback")
-            .textContent =
-            "El código debe tener 25 letras o números.";
-
-        return;
-
-    }
-
-    const codigo = valor.match(/.{5}/g).join("-");
-
-    const url = new URL(location.href);
-
-    url.search = "";
-
-    url.hash =
-        "regalo=" + encodeURIComponent(btoa(codigo));
-
-    document.getElementById("link").value =
-        url.href;
-
-    document.getElementById("result").hidden =
-        false;
-
-    document.getElementById("secret").value = "";
-
-    document.getElementById("setupFeedback")
-        .textContent = "";
-
-}
-
-
-// =====================================
-// COPIAR EL ENLACE
-// =====================================
-
-async function copiarEnlace() {
-
-    const campo = document.getElementById("link");
-
-    campo.select();
-
-    try {
-
-        await navigator.clipboard.writeText(campo.value);
-
-        document.getElementById("copyLink")
-            .textContent = "¡Enlace copiado!";
-
-    } catch {
-
-        document.getElementById("copyLink")
-            .textContent = "Copia el enlace seleccionado";
-
-    }
-
-}
-
-
 // =====================================
 // INICIAR LA PÁGINA
 // =====================================
 
-if (
-    new URLSearchParams(location.search)
-        .get("preparar") === "1"
-) {
-
-    preparar();
-
-} else {
-
-    inicio();
-
-}
+inicio();
 
 </script>
 
