@@ -7,7 +7,86 @@
 <meta name="robots" content="noindex, nofollow">
 
 <title>Para ti</title>
+.sobre {
+    position: relative;
+    width: 240px;
+    height: 155px;
+    margin: 65px auto 25px;
+    background: #a986c9;
+    border-radius: 5px;
+    perspective: 900px;
+    cursor: pointer;
+}
 
+.sobre .hoja {
+    position: absolute;
+    width: 210px;
+    height: 130px;
+    background: #fff5e9;
+    color: #684b73;
+    bottom: 8px;
+    left: 15px;
+    border-radius: 4px;
+    display: grid;
+    place-items: center;
+    font-family: Georgia, serif;
+    font-style: italic;
+    z-index: 2;
+    transition: transform 0.8s ease;
+}
+
+.sobre .frente {
+    position: absolute;
+    inset: 0;
+    background: #c8a8ed;
+    clip-path: polygon(
+        0 0, 50% 55%, 100% 0,
+        100% 100%, 0 100%
+    );
+    z-index: 3;
+    border-radius: 5px;
+}
+
+.sobre .tapa {
+    position: absolute;
+    inset: 0;
+    background: #dfc5f5;
+    clip-path: polygon(0 0, 100% 0, 50% 65%);
+    transform-origin: top;
+    transition: transform 0.6s ease;
+    z-index: 4;
+}
+
+.sobre .sello {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #79549c;
+    color: white;
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    z-index: 5;
+    transition: opacity 0.3s ease;
+}
+
+.sobre.abierto .tapa {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.sobre.abierto .hoja {
+    transform: translateY(-95px);
+    transition-delay: 0.5s;
+}
+
+.sobre.abierto .sello {
+    opacity: 0;
+}
 <style>
 
 :root {
@@ -431,28 +510,60 @@ function inicio() {
 
     mostrar(`
 
-        <div class="stamp">✉</div>
+        <div style="text-align:center">
 
-        <div class="eyebrow">
-            Una pequeña misión
+            <div class="eyebrow">
+                Una entrega especial
+            </div>
+
+            <div class="sobre" id="sobre"
+                 onclick="abrirSobre()">
+
+                <div class="hoja">
+                    Para ti, mi amor ♡
+                </div>
+
+                <div class="frente"></div>
+
+                <div class="tapa"></div>
+
+                <div class="sello">♥</div>
+
+            </div>
+
+            <h1>Ábreme.</h1>
+
+            <p class="small"
+               style="margin-top:15px;">
+                Tengo algo para ti...
+            </p>
+
+            <p class="small"
+               style="margin-top:20px;">
+                Toca el sobre para abrirlo
+            </p>
+
         </div>
 
-        <h1>Ábreme.</h1>
-
-        <p>
-            Tengo algo para ti, pero primero quiero
-            que leas esto.
-        </p>
-
-        <p class="small">
-            Una cartita, solo para ti.
-        </p>
-
-        <button class="btn" onclick="mostrarCarta()">
-            Abrir carta →
-        </button>
-
     `);
+
+}
+
+function abrirSobre() {
+
+    const sobre = document.getElementById("sobre");
+
+    if (sobre.classList.contains("abierto")) return;
+
+    sobre.classList.add("abierto");
+
+    setTimeout(() => {
+
+        mostrarCarta();
+
+    }, 1800);
+
+}
 
 }
 
